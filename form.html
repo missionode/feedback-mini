@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-bind="brand">Feedback Form</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style>:root{--brand:#0ea5e9;--accent:#22c55e} .card{border:1px solid rgba(15,23,42,.08)} .shadow-soft{box-shadow:0 10px 25px rgba(2,8,23,.06)} .star{cursor:pointer} .chip{border:1px solid rgba(15,23,42,.12)}</style>
+  <link rel="stylesheet" href="styles/style.css">
+</head>
+<body class="bg-slate-50">
+  <main class="max-w-lg mx-auto px-4 py-8">
+    <div class="card bg-white rounded-2xl p-6 shadow-soft">
+      <div class="flex items-center gap-3 mb-4">
+        <img src="assets/logoipsum-396.svg" alt="Logo" class="h-8 w-8 logo-tint">
+        <div>
+          <h1 class="text-xl font-semibold" data-bind="brand">PulseFeedback</h1>
+          <p class="text-xs text-slate-500" data-bind="tagline">Hear customers. Fix faster.</p>
+        </div>
+      </div>
+
+      <h2 class="text-lg font-semibold mb-2">Rate your experience</h2>
+      <div id="stars" class="flex gap-1 mb-4">
+        <button class="star text-3xl" data-v="1">☆</button>
+        <button class="star text-3xl" data-v="2">☆</button>
+        <button class="star text-3xl" data-v="3">☆</button>
+        <button class="star text-3xl" data-v="4">☆</button>
+        <button class="star text-3xl" data-v="5">☆</button>
+      </div>
+
+      <div class="mb-4">
+        <div class="text-sm text-slate-600 mb-2">What stood out?</div>
+        <div id="tagWrap" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <label class="block text-sm text-slate-600 mb-1">Tell us more (optional)</label>
+      <textarea id="comment" class="w-full rounded-xl border-slate-300 focus:border-slate-400 focus:ring-0" rows="4" placeholder="Two lines are enough"></textarea>
+
+      <div class="grid md:grid-cols-2 gap-3 mt-4">
+        <input id="contact" class="rounded-xl border-slate-300 focus:border-slate-400 focus:ring-0" placeholder="Phone or email (optional)">
+        <select id="branch" class="rounded-xl border-slate-300 focus:border-slate-400 focus:ring-0">
+          <option value="">Select branch (optional)</option>
+          <option>Kochi</option>
+          <option>Trivandrum</option>
+          <option>Calicut</option>
+        </select>
+      </div>
+
+      <button id="submitBtn" class="mt-5 w-full bg-slate-900 text-white rounded-xl py-2.5 font-medium">Submit Feedback</button>
+      <p id="thanks" class="hidden mt-4 text-center text-green-600 font-medium">Thank you. Your feedback is recorded.</p>
+    </div>
+
+    <p class="text-center text-xs text-slate-500 mt-6">Having trouble? Contact <span data-bind="supportEmail">support@example.com</span></p>
+  </main>
+  <script src="scripts/util.js"></script>
+  <script src="scripts/storage.js"></script>
+  <script src="scripts/form.js"></script>
+  <script src="scripts/app.js"></script>
+</body>
+</html>

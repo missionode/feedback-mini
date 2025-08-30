@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-bind="brand">Help</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style>:root{--brand:#0ea5e9;--accent:#22c55e} .card{border:1px solid rgba(15,23,42,.08)} .shadow-soft{box-shadow:0 10px 25px rgba(2,8,23,.06)}</style>
+  <link rel="stylesheet" href="styles/style.css">
+</head>
+<body class="bg-slate-50 text-slate-900">
+  <main class="max-w-3xl mx-auto px-4 py-8">
+    <article class="prose prose-slate max-w-none bg-white rounded-2xl p-6 shadow-soft card">
+      <h1 data-bind="brand">PulseFeedback</h1>
+      <p><em data-bind="tagline">Hear customers. Fix faster.</em></p>
+      <h2>How it works</h2>
+      <ol>
+        <li>Place the QR at your counter. It opens the Feedback Form.</li>
+        <li>Customers select rating, tags, and add a short note.</li>
+        <li>Dashboard updates instantly with averages and tag trends.</li>
+        <li>Low ratings surface in the alert panel for quick action.</li>
+      </ol>
+      <h2>FAQs</h2>
+      <div id="faqWrap"></div>
+      <h2>Troubleshooting</h2>
+      <ul>
+        <li>If charts look empty, add a few test feedback entries.</li>
+        <li>For auto-save, use a Chromium-based browser to enable OPFS.</li>
+      </ul>
+      <h2>Contact</h2>
+      <p><strong>Email:</strong> <span data-bind="supportEmail">support@example.com</span><br><strong>Phone:</strong> <span data-bind="phone">+91</span></p>
+    </article>
+  </main>
+  <script src="scripts/util.js"></script>
+  <script src="scripts/storage.js"></script>
+  <script src="scripts/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded',()=>{const wrap=document.getElementById('faqWrap');const faqs=(window.AppContent&&window.AppContent.faq)||[];wrap.innerHTML=faqs.map(f=>'<details class="mb-2"><summary class="font-medium">'+f.q+'</summary><p>'+f.a+'</p></details>').join('')})
+  </script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+.logo-tint{filter:hue-rotate(0deg) saturate(1.1) brightness(1.05)}
+.prose h1,.prose h2,.prose h3{color:#0f172a}
+.prose a{color:var(--brand)}

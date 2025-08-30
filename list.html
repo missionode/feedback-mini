@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-bind="brand">Feedback List</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style>:root{--brand:#0ea5e9;--accent:#22c55e} .card{border:1px solid rgba(15,23,42,.08)} .shadow-soft{box-shadow:0 10px 25px rgba(2,8,23,.06)} .chip{border:1px solid rgba(15,23,42,.12)}</style>
+  <link rel="stylesheet" href="styles/style.css">
+</head>
+<body class="bg-slate-50 text-slate-900">
+  <header class="sticky top-0 bg-white border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <img src="assets/logoipsum-396.svg" class="h-7 w-7 logo-tint" alt="">
+        <h1 class="text-lg font-semibold" data-bind="brand">PulseFeedback</h1>
+      </div>
+      <nav class="flex gap-2 text-sm">
+        <a href="index.html" class="px-3 py-1.5 rounded-xl hover:bg-slate-100">Dashboard</a>
+        <a href="form.html" class="px-3 py-1.5 rounded-xl hover:bg-slate-100">Feedback Form</a>
+        <a href="preferences.html" class="px-3 py-1.5 rounded-xl hover:bg-slate-100">Preferences</a>
+        <a href="help.html" class="px-3 py-1.5 rounded-xl hover:bg-slate-100">Help</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-6">
+    <div class="card bg-white rounded-2xl p-4 shadow-soft">
+      <div class="grid md:grid-cols-4 gap-3">
+        <input id="fText" class="rounded-xl border-slate-300 focus:ring-0" placeholder="Search comment">
+        <select id="fRating" class="rounded-xl border-slate-300 focus:ring-0">
+          <option value="">Any Rating</option>
+          <option>5</option><option>4</option><option>3</option><option>2</option><option>1</option>
+        </select>
+        <select id="fTag" class="rounded-xl border-slate-300 focus:ring-0">
+          <option value="">Any Tag</option>
+        </select>
+        <input id="fDate" type="date" class="rounded-xl border-slate-300 focus:ring-0">
+      </div>
+      <div class="flex justify-between items-center mt-4">
+        <div class="text-sm text-slate-600"><span id="rowCount">0</span> results</div>
+        <div class="flex gap-2">
+          <button id="btnExport" class="px-3 py-1.5 rounded-xl border border-slate-300">Export JSON</button>
+          <label class="px-3 py-1.5 rounded-xl border border-slate-300 cursor-pointer">
+            Import JSON
+            <input id="fileImport" type="file" accept="application/json" class="hidden">
+          </label>
+        </div>
+      </div>
+      <div class="mt-4 overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead class="text-left text-slate-500">
+            <tr>
+              <th class="py-2">Date</th>
+              <th>Rating</th>
+              <th>Tags</th>
+              <th>Comment</th>
+              <th>Contact</th>
+            </tr>
+          </thead>
+          <tbody id="tblBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <script src="scripts/util.js"></script>
+  <script src="scripts/storage.js"></script>
+  <script src="scripts/list.js"></script>
+  <script src="scripts/app.js"></script>
+</body>
+</html>

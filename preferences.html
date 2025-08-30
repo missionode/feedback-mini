@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-bind="brand">Preferences</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style>:root{--brand:#0ea5e9;--accent:#22c55e} .card{border:1px solid rgba(15,23,42,.08)} .shadow-soft{box-shadow:0 10px 25px rgba(2,8,23,.06)}</style>
+  <link rel="stylesheet" href="styles/style.css">
+</head>
+<body class="bg-slate-50">
+  <main class="max-w-3xl mx-auto px-4 py-8">
+    <div class="card bg-white rounded-2xl p-6 shadow-soft">
+      <div class="flex items-center gap-3 mb-4">
+        <img src="assets/logoipsum-396.svg" class="h-8 w-8 logo-tint" alt="">
+        <div>
+          <h1 class="text-xl font-semibold">Preferences</h1>
+          <p class="text-xs text-slate-500">Backup, import/export, and autosave</p>
+        </div>
+      </div>
+
+      <section class="space-y-4">
+        <div>
+          <h2 class="font-semibold mb-2">Export</h2>
+          <p class="text-sm text-slate-600 mb-2">Download all feedback as JSON.</p>
+          <button id="btnExportAll" class="border border-slate-300 rounded-xl px-3 py-1.5">Export JSON</button>
+        </div>
+
+        <div>
+          <h2 class="font-semibold mb-2">Import</h2>
+          <p class="text-sm text-slate-600 mb-2">Import feedback from a JSON file.</p>
+          <label class="border border-slate-300 rounded-xl px-3 py-1.5 cursor-pointer inline-block">Import JSON
+            <input id="importAll" type="file" accept="application/json" class="hidden">
+          </label>
+        </div>
+
+        <div>
+          <h2 class="font-semibold mb-2">Auto-save to file</h2>
+          <p class="text-sm text-slate-600">Uses Origin Private File System when available. Data also lives in localStorage.</p>
+          <div class="flex items-center gap-3 mt-2">
+            <button id="btnEnableAuto" class="bg-slate-900 text-white rounded-xl px-3 py-1.5">Enable Auto-save</button>
+            <button id="btnWriteNow" class="border border-slate-300 rounded-xl px-3 py-1.5">Write Now</button>
+            <button id="btnForget" class="text-red-600 border border-red-200 rounded-xl px-3 py-1.5">Forget Backup File</button>
+          </div>
+          <div class="text-xs text-slate-500 mt-2" id="autoStatus">Status: disabled</div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="scripts/util.js"></script>
+  <script src="scripts/storage.js"></script>
+  <script src="scripts/prefs.js"></script>
+  <script src="scripts/app.js"></script>
+</body>
+</html>

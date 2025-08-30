@@ -1,0 +1,13 @@
+{
+  "brandName": "PulseFeedback",
+  "tagline": "Hear customers. Fix faster.",
+  "supportEmail": "support@pulsefeedback.in",
+  "supportPhone": "+91 98765 43210",
+  "address": "Door 12, MG Road, Kochi, Kerala 682016",
+  "theme": { "primary": "#0ea5e9", "accent": "#22c55e" },
+  "faq": [
+    { "q": "How do I collect feedback?", "a": "Print the QR from the Dashboard card or share the form link. Customers scan and submit in under 30 seconds." },
+    { "q": "Where is my data stored?", "a": "Locally in your browser storage. You can export JSON or enable auto-save to an OPFS file on Chromium browsers." },
+    { "q": "Can I reward customers?", "a": "You can collect contact info in the form and send rewards manually in this v1." }
+  ]
+}

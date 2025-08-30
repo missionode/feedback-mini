@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-bind="brand">Feedback Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style>:root{--brand:#0ea5e9;--accent:#22c55e} .brand-gradient{background:linear-gradient(135deg,var(--brand),var(--accent))} .logo-tint{filter:hue-rotate(0deg) saturate(1.2) brightness(1)} .card{border:1px solid rgba(15,23,42,.08)} .shadow-soft{box-shadow:0 10px 25px rgba(2,8,23,.06)} .chip{border:1px solid rgba(15,23,42,.12)}</style>
+  <link rel="preconnect" href="https://picsum.photos">
+  <link rel="stylesheet" href="styles/style.css">
+</head>
+<body class="bg-slate-50 text-slate-900">
+  <header class="sticky top-0 z-20 bg-white/90 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <img src="assets/logoipsum-396.svg" alt="Logo" class="h-8 w-8 logo-mark logo-tint">
+        <div>
+          <h1 class="text-xl font-semibold" data-bind="brand">PulseFeedback</h1>
+          <p class="text-xs text-slate-500" data-bind="tagline">Hear customers. Fix faster.</p>
+        </div>
+      </div>
+      <nav class="flex items-center gap-2">
+        <a href="index.html" class="px-3 py-1.5 rounded-xl hover:bg-slate-100">Dashboard</a>
+        <a href="form.html" class="px-3 py-1.5 rounded-xl hover:bg-slate-100">Feedback Form</a>
+        <a href="list.html" class="px-3 py-1.5 rounded-xl hover:bg-slate-100">Feedback List</a>
+        <a href="preferences.html" class="px-3 py-1.5 rounded-xl hover:bg-slate-100">Preferences</a>
+        <a href="help.html" class="px-3 py-1.5 rounded-xl hover:bg-slate-100">Help</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-6">
+    <section class="grid md:grid-cols-3 gap-4">
+      <div class="card rounded-2xl bg-white p-5 shadow-soft">
+        <div class="text-slate-500 text-sm mb-1">Average Rating</div>
+        <div class="flex items-end justify-between">
+          <div class="text-4xl font-bold" id="avgToday">0.0</div>
+          <div class="text-xs text-slate-500">Today</div>
+        </div>
+        <canvas id="sparkToday" height="60" class="mt-3"></canvas>
+      </div>
+      <div class="card rounded-2xl bg-white p-5 shadow-soft">
+        <div class="text-slate-500 text-sm mb-1">Responses</div>
+        <div class="flex items-end justify-between">
+          <div class="text-4xl font-bold" id="countWeek">0</div>
+          <div class="text-xs text-slate-500">Last 7 days</div>
+        </div>
+        <canvas id="sparkWeek" height="60" class="mt-3"></canvas>
+      </div>
+      <div class="card rounded-2xl bg-white p-5 shadow-soft">
+        <div class="text-slate-500 text-sm mb-1">30-Day Average</div>
+        <div class="flex items-end justify-between">
+          <div class="text-4xl font-bold" id="avgMonth">0.0</div>
+          <div class="text-xs text-slate-500">Last 30 days</div>
+        </div>
+        <canvas id="sparkMonth" height="60" class="mt-3"></canvas>
+      </div>
+    </section>
+
+    <section class="mt-6 grid lg:grid-cols-3 gap-6">
+      <div class="lg:col-span-2 card rounded-2xl bg-white p-6 shadow-soft">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-lg font-semibold">Tag Distribution</h2>
+          <div id="tagLegend" class="flex flex-wrap gap-2"></div>
+        </div>
+        <canvas id="tagChart" height="180"></canvas>
+      </div>
+      <div class="card rounded-2xl bg-white p-6 shadow-soft">
+        <h2 class="text-lg font-semibold mb-3">Recent Low Ratings</h2>
+        <ul id="lowList" class="space-y-3"></ul>
+      </div>
+    </section>
+
+    <section class="mt-6">
+      <div class="brand-gradient rounded-2xl p-6 text-white flex items-center justify-between">
+        <div>
+          <h3 class="text-xl font-semibold">Get more feedback</h3>
+          <p class="opacity-90 text-sm">Print and place this QR at the counter. It opens the form instantly.</p>
+        </div>
+        <a href="form.html" class="bg-white text-slate-900 px-4 py-2 rounded-xl font-medium">Open Form</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="max-w-6xl mx-auto px-4 py-10 text-sm text-slate-500">
+    <div class="grid md:grid-cols-3 gap-6">
+      <div>
+        <div class="flex items-center gap-2">
+          <img src="assets/logoipsum-395.svg" alt="Brand" class="h-5 logo-tint">
+          <span data-bind="brand">PulseFeedback</span>
+        </div>
+        <p class="mt-2" data-bind="address">Address</p>
+      </div>
+      <div>
+        <div><span class="text-slate-400">Phone:</span> <span data-bind="phone">+91</span></div>
+        <div><span class="text-slate-400">Email:</span> <span data-bind="supportEmail">support@example.com</span></div>
+      </div>
+      <div class="justify-self-end">
+        <a href="preferences.html" class="underline">Preferences</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="scripts/util.js"></script>
+  <script src="scripts/storage.js"></script>
+  <script src="scripts/charts.js"></script>
+  <script src="scripts/dashboard.js"></script>
+  <script src="scripts/app.js"></script>
+</body>
+</html>
